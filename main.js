@@ -1,12 +1,20 @@
 /////   PLAYER & GAME VALUES   /////
 
-let cats = 0;
+let cats = 1000000000;
 let passiveCats = 0;
 let clickValue = 1;
+let goldenYarnInterval = 0;
+
+let priceIncrease = 1.15;
 
 setInterval(() => {
     cats+=passiveCats;
+    goldenYarnInterval++;
     document.getElementById('bank').innerHTML = formatter.format(cats);
+
+    if (goldenYarnInterval % 300 === 0) {
+        alert("This would work");
+    }
 }, 1000);
 
 /////   PLAYER & GAME VALUES   /////
@@ -20,6 +28,9 @@ let cursorOwned = 0;
 
 let catLadyCost = 100;
 let catLadyOwned = 0;
+
+let farmCost = 1000;
+let farmOwned = 0;
 
 /////   BUILDING VALUES    /////
 
@@ -68,7 +79,7 @@ function incrementCats() {
 function buyCursor() {
     if (cats >= cursorCost) {
         cats-=cursorCost;
-        cursorCost*=1.11;
+        cursorCost*=priceIncrease;
         passiveCats+=0.1;
         cursorOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
@@ -81,13 +92,26 @@ function buyCursor() {
 function buyCatLady() {
     if (cats >= catLadyCost) {
         cats-=catLadyCost;
-        catLadyCost*=1.11;
+        catLadyCost*=priceIncrease;
         passiveCats+=1;
         catLadyOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
         document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
         document.getElementById('catLadyBuildPrice').innerHTML = formatter.format(catLadyCost);
         document.getElementById('catLadyBuildOwned').innerHTML = formatter.format(catLadyOwned);
+    }
+}
+
+function buyFarm() {
+    if (cats >= farmCost) {
+        cats-=farmCost;
+        farmCost*=priceIncrease;
+        passiveCats+=10;
+        farmOwned+=1;
+        document.getElementById('bank').innerHTML = formatter.format(cats);
+        document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
+        document.getElementById('farmBuildPrice').innerHTML = formatter.format(farmCost);
+        document.getElementById('farmBuildOwned').innerHTML = formatter.format(farmOwned);
     }
 }
 
