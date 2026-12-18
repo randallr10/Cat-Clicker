@@ -1,6 +1,6 @@
 /////   PLAYER & GAME VALUES   /////
 
-let cats = 1000000000;
+let cats = 0;
 let passiveCats = 0;
 let clickValue = 1;
 let goldenYarnInterval = 0;
@@ -63,7 +63,7 @@ const clickImage = document.getElementById('clickableCat');
 
 /////   EVENTLISTENERS    /////
 
-clickImage.addEventListener('click', incrementCats);
+
 
 /////   EVENTLISTENERS    /////
 
