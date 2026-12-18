@@ -1,9 +1,10 @@
 body {
-    background-image: radial-gradient(circle, #c2aee7, #9178c0, #7860a3);
-    text-shadow: 4px 2px 4px rgba(0,0,0,0.5);
+    background-image: radial-gradient(circle, #fefae0, #e9edc9, #ccd5ae);
+    text-shadow: 4px 2px 4px rgba(36, 49, 37, 0.5);
     overflow: hidden;
     user-select: none;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    height: 100vh;
 }
 
 #mainGame {
@@ -19,7 +20,7 @@ body {
 /*     Center of the screen     */
 #center {
     align-self: center;
-    color: white;
+    color: #081c15;
     font-size: 2em;
     text-align: center;
 }
@@ -43,37 +44,37 @@ body {
 
 /*     Upgrades     */
 #upgradesSection {
-    background-color: #685291;
+    background-color: #a5a58d;
     border: solid black 2px;
     text-align: center;
     font-size: 2em;
-    color: white;
+    color: #081c15;
     width: 500px;
 }
 
 #buyUpgrades {
-    background-color: #745d9e;
+    background-color: #b7b7a4;
     border-top: solid black 2px;
-    color: white;
+    color: #081c15;
     height:250px;
 }
 
 
 /*     Buildings     */
 #buildingsSection {
-    background-color: #685291;
+    background-color: #a5a58d;
     border: solid black 2px;
     text-align: center;
     font-size: 2em;
-    color: white;
+    color: #081c15;
     width: 500px;
     margin-top: 150px;
 }
 
 #buyBuildings {
-    background-color: #745d9e;
+    background-color: #b7b7a4;
     border-top: solid black 2px;
-    color: white;
+    color: #081c15;
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;
@@ -89,7 +90,7 @@ body {
     font-size: 16px;
     height: 100px;
     width: 500px;
-    background-color: rgb(147, 116, 177);
+    background-color: #b7b7a4;
     border-bottom: black 2px solid;
 }
 
