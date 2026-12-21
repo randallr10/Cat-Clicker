@@ -1,6 +1,6 @@
-/////   PLAYER & GAME VALUES   /////
+/////   PLAYER & GAME VALUES BELOW   /////
 
-let cats = 0;
+let cats = 912312399;
 let passiveCats = 0;
 let clickValue = 1;
 let goldenYarnInterval = 0;
@@ -17,11 +17,11 @@ setInterval(() => {
     }
 }, 1000);
 
-/////   PLAYER & GAME VALUES   /////
+/////   PLAYER & GAME VALUES ABOVE   /////
 
 
 
-//////  BUILDING VALUES    /////
+//////  BUILDING VALUES BELOW    /////
 
 let cursorCost = 15;
 let cursorOwned = 0;
@@ -32,13 +32,20 @@ let catLadyOwned = 0;
 let farmCost = 1000;
 let farmOwned = 0;
 
-/////   BUILDING VALUES    /////
+let factoryCost = 10000;
+let factoryOwned = 0;
+
+let bankCost = 150000;
+let bankOwned = 0;
+
+/////   BUILDING VALUES ABOVE    /////
 
 
 
-/////   NUMBER NOTATION    /////
+/////   NUMBER NOTATION BELOW    /////
 
 let notationStyle = "compact";
+let notationFractLen = 1;
 
 if (cats > 999999999999999) {
     notationStyle = "scientific";
@@ -46,30 +53,30 @@ if (cats > 999999999999999) {
 
 const formatter = new Intl.NumberFormat("en-US", {
     notation: notationStyle,
-    maximumFractionDigits: 2
+    maximumFractionDigits: notationFractLen
 });
 
-/////   NUMBER NOTATION    /////
+/////   NUMBER NOTATION ABOVE    /////
 
 
 
-/////   CONSTANT VALUES    /////
+/////   CONSTANT VALUES BELOW    /////
 
 const clickImage = document.getElementById('clickableCat');
 
-/////   CONSTANT VALUES    /////
+/////   CONSTANT VALUES ABOVE    /////
 
 
 
-/////   EVENTLISTENERS    /////
+/////   EVENTLISTENERS BELOW    /////
 
 
 
-/////   EVENTLISTENERS    /////
+/////   EVENTLISTENERS ABOVE    /////
 
 
 
-/////   FUNCTIONS    /////
+/////   FUNCTIONS BELOW   /////
 
 function incrementCats() {
     cats+=clickValue;
@@ -115,4 +122,30 @@ function buyFarm() {
     }
 }
 
-/////   FUNCTIONS    /////
+function buyFactory() {
+    if (cats >= factoryCost) {
+        cats-=factoryCost;
+        factoryCost*=priceIncrease;
+        passiveCats+=100;
+        factoryOwned+=1;
+        document.getElementById('bank').innerHTML = formatter.format(cats);
+        document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
+        document.getElementById('factoryBuildPrice').innerHTML = formatter.format(factoryCost);
+        document.getElementById('factoryBuildOwned').innerHTML = formatter.format(factoryOwned);
+    }
+}
+
+function buyBank() {
+    if (cats >= bankCost) {
+        cats-=bankCost;
+        bankCost*=priceIncrease;
+        passiveCats+=750;
+        bankOwned+=1;
+        document.getElementById('bank').innerHTML = formatter.format(cats);
+        document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
+        document.getElementById('bankBuildPrice').innerHTML = formatter.format(bankCost);
+        document.getElementById('bankBuildOwned').innerHTML = formatter.format(bankOwned);
+    }
+}
+
+/////   FUNCTIONS ABOVE   /////
