@@ -25,18 +25,23 @@ setInterval(() => {
 
 let cursorCost = 15;
 let cursorOwned = 0;
+let cursorPassive = 0.1;
 
 let catLadyCost = 100;
 let catLadyOwned = 0;
+let catLadyPassive = 1;
 
 let farmCost = 1000;
 let farmOwned = 0;
+let farmPassive = 10;
 
 let factoryCost = 10000;
 let factoryOwned = 0;
+let factoryPassive = 100;
 
 let bankCost = 150000;
 let bankOwned = 0;
+let bankPassive = 750;
 
 /////   BUILDING VALUES ABOVE    /////
 
@@ -87,7 +92,7 @@ function buyCursor() {
     if (cats >= cursorCost) {
         cats-=cursorCost;
         cursorCost*=priceIncrease;
-        passiveCats+=0.1;
+        passiveCats+=cursorPassive;
         cursorOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
         document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
@@ -100,7 +105,7 @@ function buyCatLady() {
     if (cats >= catLadyCost) {
         cats-=catLadyCost;
         catLadyCost*=priceIncrease;
-        passiveCats+=1;
+        passiveCats+=catLadyPassive;
         catLadyOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
         document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
@@ -113,7 +118,7 @@ function buyFarm() {
     if (cats >= farmCost) {
         cats-=farmCost;
         farmCost*=priceIncrease;
-        passiveCats+=10;
+        passiveCats+=farmPassive;
         farmOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
         document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
@@ -126,7 +131,7 @@ function buyFactory() {
     if (cats >= factoryCost) {
         cats-=factoryCost;
         factoryCost*=priceIncrease;
-        passiveCats+=100;
+        passiveCats+=factoryPassive;
         factoryOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
         document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
@@ -139,7 +144,7 @@ function buyBank() {
     if (cats >= bankCost) {
         cats-=bankCost;
         bankCost*=priceIncrease;
-        passiveCats+=750;
+        passiveCats+=bankPassive;
         bankOwned+=1;
         document.getElementById('bank').innerHTML = formatter.format(cats);
         document.getElementById('playerPerSecond').innerHTML = formatter.format(passiveCats);
